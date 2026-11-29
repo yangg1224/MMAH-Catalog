@@ -1,0 +1,155 @@
+{
+  "scannedAt": "2026-11-21T21:13:04.563516+00:00",
+  "edges": [
+    {
+      "from": "7a8a7276-c683-45d9-9227-fc1a0e28dc03",
+      "to": "f8bb81da-1917-4a45-9f5e-649b45aa9195",
+      "label": "Calls notebook \u00b7 pipeline definition"
+    },
+    {
+      "from": "7a8a7276-c683-45d9-9227-fc1a0e28dc03",
+      "to": "f03654e1-b50b-4dc4-9483-de0c0738090f",
+      "label": "Calls notebook \u00b7 pipeline definition"
+    },
+    {
+      "from": "083f6933-e5dd-495f-8581-eebe389348c6",
+      "to": "0c79fc8f-1074-4ca7-82dd-24496f91d95f",
+      "label": "Calls notebook \u00b7 pipeline definition"
+    },
+    {
+      "from": "083f6933-e5dd-495f-8581-eebe389348c6",
+      "to": "2afca017-fadc-4aa6-9c81-fc6e1f394fdf",
+      "label": "Calls notebook \u00b7 pipeline definition"
+    },
+    {
+      "from": "083f6933-e5dd-495f-8581-eebe389348c6",
+      "to": "1f9cf4c4-a807-48c3-b118-a856c52a3276",
+      "label": "Calls notebook \u00b7 pipeline definition"
+    },
+    {
+      "from": "083f6933-e5dd-495f-8581-eebe389348c6",
+      "to": "21de5f7d-01c1-4e96-be5a-dcc6ff45a497",
+      "label": "Calls notebook \u00b7 pipeline definition"
+    },
+    {
+      "from": "083f6933-e5dd-495f-8581-eebe389348c6",
+      "to": "8b69e4fc-1ebd-48aa-bc42-309e39b52617",
+      "label": "Calls notebook \u00b7 pipeline definition"
+    },
+    {
+      "from": "d617ddc6-bcb1-44a7-af15-5277df47ae39",
+      "to": "d58aa72e-f1e1-4b86-ab4c-98f24c70e4ed",
+      "label": "Calls notebook \u00b7 pipeline definition"
+    },
+    {
+      "from": "d617ddc6-bcb1-44a7-af15-5277df47ae39",
+      "to": "3fc78834-a01d-4ef4-b322-30dcb66184ad",
+      "label": "Calls notebook \u00b7 pipeline definition"
+    },
+    {
+      "from": "9e7f2928-2c17-4770-a463-01763238c8e4",
+      "to": "21de5f7d-01c1-4e96-be5a-dcc6ff45a497",
+      "label": "Calls notebook \u00b7 pipeline definition"
+    },
+    {
+      "from": "d1eab4b0-813f-4fe5-bbde-20d27a89f0dd",
+      "to": "3e0e537f-5eeb-4153-a730-47a5b41e9f4e",
+      "label": "Calls notebook \u00b7 pipeline definition"
+    },
+    {
+      "from": "272701ad-b419-4489-8e02-2de77ad11130",
+      "to": "3e0e537f-5eeb-4153-a730-47a5b41e9f4e",
+      "label": "Calls notebook \u00b7 pipeline definition"
+    },
+    {
+      "from": "e53e85fe-074d-40de-9b3d-f8062230b10d",
+      "to": "[\"d2fa32e6-fbe2-4292-a087-ebacdfb06f47\",\"50884155-6293-4835-9e58-c5068786cb4b\",\"dbo\",\"cwl_sectiona\"]",
+      "label": "Writes table \u00b7 notebook definition"
+    },
+    {
+      "from": "e53e85fe-074d-40de-9b3d-f8062230b10d",
+      "to": "[\"d2fa32e6-fbe2-4292-a087-ebacdfb06f47\",\"50884155-6293-4835-9e58-c5068786cb4b\",\"dbo\",\"cwl_sectionb\"]",
+      "label": "Writes table \u00b7 notebook definition"
+    },
+    {
+      "from": "e53e85fe-074d-40de-9b3d-f8062230b10d",
+      "to": "[\"d2fa32e6-fbe2-4292-a087-ebacdfb06f47\",\"50884155-6293-4835-9e58-c5068786cb4b\",\"dbo\",\"household\"]",
+      "label": "Writes table \u00b7 notebook definition"
+    },
+    {
+      "from": "e53e85fe-074d-40de-9b3d-f8062230b10d",
+      "to": "[\"d2fa32e6-fbe2-4292-a087-ebacdfb06f47\",\"50884155-6293-4835-9e58-c5068786cb4b\",\"dbo\",\"sla_actual\"]",
+      "label": "Writes table \u00b7 notebook definition"
+    },
+    {
+      "from": "e53e85fe-074d-40de-9b3d-f8062230b10d",
+      "to": "[\"d2fa32e6-fbe2-4292-a087-ebacdfb06f47\",\"50884155-6293-4835-9e58-c5068786cb4b\",\"dbo\",\"mg_representation\"]",
+      "label": "Writes table \u00b7 notebook definition"
+    },
+    {
+      "from": "e53e85fe-074d-40de-9b3d-f8062230b10d",
+      "to": "[\"d2fa32e6-fbe2-4292-a087-ebacdfb06f47\",\"50884155-6293-4835-9e58-c5068786cb4b\",\"dbo\",\"smair_fin\"]",
+      "label": "Writes table \u00b7 notebook definition"
+    },
+    {
+      "from": "e53e85fe-074d-40de-9b3d-f8062230b10d",
+      "to": "[\"d2fa32e6-fbe2-4292-a087-ebacdfb06f47\",\"50884155-6293-4835-9e58-c5068786cb4b\",\"dbo\",\"unit_noldsec2627\"]",
+      "label": "Writes table \u00b7 notebook definition"
+    },
+    {
+      "from": "e53e85fe-074d-40de-9b3d-f8062230b10d",
+      "to": "[\"d2fa32e6-fbe2-4292-a087-ebacdfb06f47\",\"50884155-6293-4835-9e58-c5068786cb4b\",\"dbo\",\"agreements\"]",
+      "label": "Writes table \u00b7 notebook definition"
+    },
+    {
+      "from": "e53e85fe-074d-40de-9b3d-f8062230b10d",
+      "to": "[\"d2fa32e6-fbe2-4292-a087-ebacdfb06f47\",\"50884155-6293-4835-9e58-c5068786cb4b\",\"dbo\",\"exit_agreements\"]",
+      "label": "Writes table \u00b7 notebook definition"
+    },
+    {
+      "from": "e53e85fe-074d-40de-9b3d-f8062230b10d",
+      "to": "[\"d2fa32e6-fbe2-4292-a087-ebacdfb06f47\",\"50884155-6293-4835-9e58-c5068786cb4b\",\"dbo\",\"freeform\"]",
+      "label": "Writes table \u00b7 notebook definition"
+    },
+    {
+      "from": "3fc78834-a01d-4ef4-b322-30dcb66184ad",
+      "to": "[\"d2fa32e6-fbe2-4292-a087-ebacdfb06f47\",\"98f9cf2e-2601-4c3c-a196-1498e4f82b63\",\"dbo\",\"ministry_dataset_ggh_2026\"]",
+      "label": "Writes table \u00b7 notebook definition"
+    },
+    {
+      "from": "3fc78834-a01d-4ef4-b322-30dcb66184ad",
+      "to": "[\"d2fa32e6-fbe2-4292-a087-ebacdfb06f47\",\"98f9cf2e-2601-4c3c-a196-1498e4f82b63\",\"dbo\",\"ministry_dataset_ontario_minus_ggh_2026\"]",
+      "label": "Writes table \u00b7 notebook definition"
+    },
+    {
+      "from": "3fc78834-a01d-4ef4-b322-30dcb66184ad",
+      "to": "[\"d2fa32e6-fbe2-4292-a087-ebacdfb06f47\",\"98f9cf2e-2601-4c3c-a196-1498e4f82b63\",\"dbo\",\"ministry_dataset_municipal_summary_2026\"]",
+      "label": "Writes table \u00b7 notebook definition"
+    },
+    {
+      "from": "3fc78834-a01d-4ef4-b322-30dcb66184ad",
+      "to": "[\"d2fa32e6-fbe2-4292-a087-ebacdfb06f47\",\"98f9cf2e-2601-4c3c-a196-1498e4f82b63\",\"dbo\",\"housing_dataset_restricted_use_2026\"]",
+      "label": "Writes table \u00b7 notebook definition"
+    },
+    {
+      "from": "8b69e4fc-1ebd-48aa-bc42-309e39b52617",
+      "to": "[\"d2fa32e6-fbe2-4292-a087-ebacdfb06f47\",\"f5267671-4691-4032-8edd-b6126fd45bc8\",\"dbo\",\"dim_address\"]",
+      "label": "Writes table \u00b7 notebook definition"
+    },
+    {
+      "from": "1e99f4a9-3e19-4bf6-baca-bf06a4879de1",
+      "to": "[\"d2fa32e6-fbe2-4292-a087-ebacdfb06f47\",\"2324aa51-af11-43bc-a2cc-4127933c1db2\",\"dbo\",\"salesorders\"]",
+      "label": "Writes table \u00b7 notebook definition"
+    },
+    {
+      "from": "8b17f923-7534-4009-bc10-9f38d86287b7",
+      "to": "[\"d2fa32e6-fbe2-4292-a087-ebacdfb06f47\",\"556ea4fd-adf3-4569-a7aa-7649ae725084\",\"dbo\",\"fact_sha_questionnaire\"]",
+      "label": "Writes table \u00b7 notebook definition"
+    },
+    {
+      "from": "8b17f923-7534-4009-bc10-9f38d86287b7",
+      "to": "[\"d2fa32e6-fbe2-4292-a087-ebacdfb06f47\",\"556ea4fd-adf3-4569-a7aa-7649ae725084\",\"dbo\",\"fact_sha_households\"]",
+      "label": "Writes table \u00b7 notebook definition"
+    }
+  ]
+}

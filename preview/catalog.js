@@ -1,8 +1,5 @@
 const main = document.querySelector('#main')
-const nav = document.querySelector('#nav')
 const panel = document.querySelector('#panel')
-const explorer = document.querySelector('#explorer')
-const shell = document.querySelector('.shell')
 const assets = [
   ['Report', 'MPDR Validity Error Log', 'Shows MPDR validity check results.'],
   ['Semantic Model', 'model_errors_MPDR_silver', 'Direct Lake model with 12 source column mappings for the postal code error table.'],
@@ -10,7 +7,7 @@ const assets = [
   ['Lakehouse', 'lh_MPDR_silver', 'The dbo and errors schemas contain 25 visible tables or views.']
 ]
 const catalog = {
-  Home: ['My Data', 'Workspace Overview'],
+  Home: [],
   'Explore': [],
   'Lineage': ['Asset Lineage', 'Impact Analysis', 'Platform Map', 'Workflow'],
   'Observability': ['Quality Overview', 'Test Cases', 'Test Suites', 'Incidents', 'Alerts', 'Test Library'],
@@ -31,14 +28,20 @@ const seeds = {
 const storageKey = 'fabric-catalog-preview-records'
 let records
 try { records = JSON.parse(localStorage.getItem(storageKey)) || {} } catch { records = {} }
-let active = location.hash.split('?')[0]==='#lineage' ? 'Lineage' : 'Home'
+let active = currentDestination?.section || 'Home'
 let selected = active==='Lineage' && lineageLink.get('view')==='impact' ? 'Impact Analysis' : catalog[active][0]
+const requestedTab = new URLSearchParams(location.search).get('tab')
+if (catalog[active].includes(requestedTab)) selected = requestedTab
 let currentAsset = 0
 let assetTab = 'Overview'
 const assetTabs = ['Overview', 'Columns', 'Sample Data', 'Queries', 'Observability', 'Lineage', 'Contract', 'Custom Properties', 'Version History']
 const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const row = (name, tag, handler) => '<button class="row" '+handler+'><span class="type">'+escapeHTML(tag)+'</span><b>'+escapeHTML(name)+'</b><span>↗</span></button>'
 function selectModule(module, sub) {
+  if (module !== currentDestination?.section) {
+    location.assign(module === 'Home' ? '/' : sectionUrl(module) + (sub ? '&tab=' + encodeURIComponent(sub) : ''))
+    return
+  }
   active = module
   selected = sub || catalog[module][0]
   render()
@@ -91,46 +94,34 @@ function showRecord(index) {
   panel.showModal()
 }
 let releaseLineageCanvas
-const navigationButtons = Object.keys(catalog).map(name => {
-  if (name==='Explore') {
-    const register=document.createElement('a')
-    register.href='/register/'
-    register.textContent='Register a dataset'
-    nav.append(register)
-  }
-  const button = document.createElement('button')
-  button.type = 'button'
-  button.textContent = name
-  button.onclick = () => selectModule(name)
-  nav.append(button)
-  return [name, button]
-})
-
-function renderNavigation() {
-  const current = ['Live Asset', 'Asset Details'].includes(active) ? 'Explore' : active
-  for (const [name, button] of navigationButtons) {
-    if (name === current) button.setAttribute('aria-current', active === name ? 'page' : 'location')
-    else button.removeAttribute('aria-current')
-  }
+function homeView() {
+  const groups = catalogGroups.map(group => `
+    <section class="directory-group">
+      <h2>${group.title}</h2>
+      <ul>${group.items.map(item => `
+        <li><h3><a href="${destinationUrl(item)}">${item.title}</a></h3>
+        <p>${item.description}</p></li>`).join('')}</ul>
+    </section>`).join('')
+  return `<div class="service-banner"><div class="banner-copy">
+    <h1>MMAH Data Hub</h1>
+    <p class="branch-byline">Ministry of Municipal Affairs and Housing · Data and Analytics Branch</p>
+    <p>Find datasets, pipelines, notebooks, and reports across Microsoft Fabric, the ministry’s data analytics platform. Register a dataset, trace how data is used, or explore Ontario’s municipal boundaries.</p>
+    </div><div class="banner-photo" aria-hidden="true"></div></div>
+    <div class="home-directory">${groups}</div>`
 }
 
 function render() {
   releaseLineageCanvas?.()
   releaseDatasetCanvas?.()
-  renderNavigation()
+  document.title = active === 'Home' ? 'MMAH Data Hub' : active + ' | MMAH Data Hub'
+  main.classList.toggle('catalog-home', active === 'Home')
   if (active === 'Home') {
-    explorer.hidden = false
-    shell.hidden = true
-    requestAnimationFrame(() => window.dispatchEvent(new Event('resize')))
+    main.innerHTML = homeView()
     return
   }
-  explorer.hidden = true
-  shell.hidden = false
   if (active==='Live Asset') { main.innerHTML=liveAssetView(); bindLiveAsset(); return }
   if (active==='Asset Details') { main.innerHTML=assetView(); releaseLineageCanvas=bindLineageCanvas(); return }
   const views = {
-    'My Data': liveCatalogMarkup(),
-    'Workspace Overview': '<div class="cards">'+[['24','Lakehouse'],['15','Pipeline'],['6','Semantic Model'],['3','Report']].map(([value,label])=>'<article><small>'+label+'</small><h2>'+value+'</h2></article>').join('')+'</div>',
     'Asset Lineage': explorerMarkup(),
     'Impact Analysis': explorerMarkup(),
     'Platform Map': platformLineageMarkup(),
@@ -143,7 +134,7 @@ function render() {
   const overview =
     '<article><p><a href="https://dev.azure.com/devops-MMAHSFabric-0000/MMAH-HPPD/_wiki/wikis/MMAH-HPPD-DAB.wiki?pagePath=%2FMetadata%20Management">Open the Azure DevOps documentation wiki</a></p>'+
     ['Articles','Documents','Memories','Archive'].map(key=>row(key,'Knowledge Base','onclick="selectModule(\'Context Center\',\''+key+'\')"')).join('')+'</article>'
-  const heading = '<p class="crumb"><button class="asset-link" onclick="selectModule(&quot;Home&quot;)">Home</button> / '+active+'</p><h1>'+active+'</h1>'
+  const heading = '<p class="crumb"><a href="/">Hub home</a> / '+active+'</p><h1>'+active+'</h1>'
   main.innerHTML = heading + (active==='Explore' ? liveCatalogMarkup() :
     tabBar(catalog[active],selected,'module') + (selected==='Overview' ? overview : views[selected] || '<article>'+recordView(selected)+'</article>'))
   releaseLineageCanvas=bindEntityExplorer() || bindPlatformLineage() || bindLineageWorkflow() || bindLineageCanvas()

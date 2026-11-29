@@ -11,3 +11,4 @@ tests/node_modules/
 node_modules/
 .DS_Store
 .audit/
+/preview/hub/municipal-coverage.lock

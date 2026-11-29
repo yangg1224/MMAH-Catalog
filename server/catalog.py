@@ -468,7 +468,14 @@ class Handler(SimpleHTTPRequestHandler):
                         "/register/style.css": "style.css"}
         if url.path in wizard_files:
             filename = wizard_files[url.path]
-            content = (PROJECT.parent / "dataset-register" / filename).read_bytes()
+            wizard = PROJECT.parent / "dataset-register"
+            if not wizard.is_dir():
+                wizard = PROJECT.parent / "metadata-design" / "dataset-register"
+            try:
+                content = (wizard / filename).read_bytes()
+            except FileNotFoundError:
+                self.send_error(404, "Registration wizard files are unavailable")
+                return
             self.send_response(200)
             self.send_header("Content-Type", self.guess_type(filename))
             self.send_header("Content-Length", str(len(content)))

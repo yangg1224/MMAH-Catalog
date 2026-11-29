@@ -33,6 +33,18 @@ const viewDependencies = `
 `
 function readAsset(connection) {
   return new Promise((resolve, reject) => {
+    if (operation === 'distinct-geography') {
+      const fields = asset.columns.map(column => identifier(column.name)).join(', ')
+      const table = identifier(asset.schema) + '.' + identifier(asset.name)
+      const rows = []
+      const request = new Request(`SELECT DISTINCT ${fields} FROM ${table}`, error => {
+        if (error) reject(error)
+        else resolve({rows})
+      })
+      request.on('row', columns => rows.push(columns.map(column => column.value)))
+      connection.execSql(request)
+      return
+    }
     const fields = asset.columns.slice(0, 20).map(column => column.name)
     const table = identifier(asset.schema) + '.' + identifier(asset.name)
     const selection = fields.map(identifier).join(', ')
@@ -71,13 +83,17 @@ function inspect(item) {
     const connection = new Connection({
       server: item.host,
       authentication: { type: 'azure-active-directory-access-token', options: { token } },
-      options: { database: item.name, encrypt: true, connectTimeout: 12000, requestTimeout: 12000 }
+      options: { database: item.name, encrypt: true, connectTimeout: 12000, requestTimeout: operation === 'distinct-geography' ? 75000 : 12000 }
     })
     const assets = new Map()
     const viewReferences = []
     let viewLineageUnavailable = false
     const finish = error => {
       connection.close()
+      if (error && operation === 'distinct-geography') {
+        resolve({issue: 'Fabric SQL could not read the geographic columns.', code: error.code, number: error.number})
+        return
+      }
       resolve(error ? { issue: `${item.workspace} / ${item.name}: SQL metadata unavailable (${error.code || 'query failed'}).` } : { assets: [...assets.values()], viewReferences, viewLineageUnavailable })
     }
     connection.on('error', finish)

@@ -1,4 +1,4 @@
-# Fabric Data Catalog
+# MMAH Data Hub
 
 `preview/` contains the English catalog interface. The local server reads live Fabric item metadata and SQL-visible table and view metadata. This preview keeps the search index in memory. The target design below persists the catalog and operational history to OneLake. Source tables stay in their original Fabric workspaces.
 
@@ -10,7 +10,13 @@ Use an authenticated Fabric CLI session for workspace discovery and an Azure CLI
 python3 server/catalog.py
 ```
 
-Home is the municipal boundary explorer. Its files are in `preview/hub/`.
+Home lists the catalog functions. Open **Explore municipal boundaries** or visit `/boundaries/` to load the map. The map assets are in `preview/hub/`.
+
+### Toronto dataset example
+
+Select Toronto’s single-tier municipal boundary in the map or search results, then choose **View municipal datasets**. The example links to `lh_MPDR_silver.dbo.fact_application` when its `mun_id` column contains Toronto’s Ontario MUNID, `20002`.
+
+Run `python3 tools/municipal_coverage.py` to refresh the Toronto example from Fabric. A failed read keeps the last verified result and its date. Run `python3 tests/test_municipal_coverage.py` to check refresh behaviour, or `node tests/municipal-coverage.cjs` with the catalog running and the test dependencies installed to verify the map, search and catalog link.
 
 To rebuild the parent table, fetch the source layers, then run the build. The build writes `preview/hub/parents.json`. Large source GeoJSON files stay out of git.
 
@@ -112,7 +118,7 @@ The preview can load a point-in-time local scan from `preview/lineage-snapshot.j
 
 ## Gold registration pilot
 
-The pilot scope is configured by workspace and lakehouse ID in `registration/gold-scope.json`. The initial entry is lh_MPDR_gold. A physical table or view must appear in the catalog's SQL inventory to receive a registration status. Home and Explore offer registration, business metadata and column filters. Open **Registration** on a scoped result to inspect the published record or open the existing local register wizard with the physical target and columns prefilled. Wizard drafts stay local to each asset.
+The pilot scope is configured by workspace and lakehouse ID in `registration/gold-scope.json`. The initial entry is lh_MPDR_gold. A physical table or view must appear in the catalog's SQL inventory to receive a registration status. Search Fabric assets offers registration, business metadata and column filters. Open **Registration** on a scoped result to inspect the published record or open the existing local register wizard with the physical target and columns prefilled. Wizard drafts stay local to each asset.
 
 After Git approval, build a complete release from all approved version-1 register manifests. Supply the reviewed Git revision as the approval reference. Validate that the declared columns describe the Gold output before approval. The demo manifest currently has one Gold target per dataset. Run from the catalog project with the sibling Fabric register's npm dependencies installed:
 

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boundary explorer | MMAH Data Hub</title>
+<link rel="stylesheet" href="/service.css"><link rel="stylesheet" href="/hub/leaflet.css"><link rel="stylesheet" href="/hub/style.css">
+<script defer src="/destinations.js"></script><script defer src="/hub/leaflet.js"></script><script defer src="/hub/municipal-coverage.js"></script><script defer src="/hub/app.js"></script>
+</head><body><a class="skip" href="#explorer">Skip to content</a>
+<header class="masthead"><div class="frame mast-inner">
+  <a class="wordmark" href="/"><img src="/assets/catalog-logo.svg" width="36" height="36" alt="">MMAH Data Hub</a>
+  <details id="site-menu"><summary>Hub menu</summary><nav aria-label="Hub sections"></nav></details>
+</div></header>
+<main id="explorer" tabindex="-1">
+<div class="atlas">
+<div class="intro"><h1>Boundary explorer</h1></div>
+<section class="work" aria-label="Municipal boundary explorer">
+<aside>
+<div class="directory"><label class="level-label" for="level">Boundary layer</label>
+<select id="level" disabled><option value="both" selected>Both layers · overlap</option><option value="municipal">Municipalities</option><option value="service">Service managers</option></select>
+<form id="search-form" role="search"><label class="search">
+<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>
+<input id="search" type="search" aria-label="Search municipality by name" placeholder="Search by name…" autocomplete="off" disabled>
+</label><button type="button" id="clear-search" aria-label="Clear search" hidden>×</button><button id="search-submit" aria-label="Zoom to first match" title="Zoom to first match" disabled>↵</button></form>
+<div id="status" role="status">Loading boundaries…</div></div>
+<ul id="list" aria-label="Municipalities"></ul>
+</aside>
+<div class="map-panel">
+<div id="map" aria-label="Interactive map of Ontario boundary layers"></div>
+<div class="map-tools"><button type="button" id="reset">Fit Ontario</button></div>
+<div id="overlap-legend" hidden><span>Municipal boundary</span><span>Service manager</span></div>
+<div id="selection" class="selection" hidden></div>
+</div>
+</section>
+<section id="municipal-coverage" aria-live="polite" tabindex="-1" hidden></section>
+<section class="stats" aria-label="Filter by municipal tier">
+<button data-tier="all" aria-pressed="true"><img class="coverage" alt="" src="/hub/coverage-all.png"><span>All municipalities</span><strong>444</strong><small>Across Ontario</small></button>
+<button data-tier="lower" aria-pressed="false"><img class="coverage" alt="" src="/hub/coverage-lower.png"><span><i class="lower"></i>Lower tier</span><strong>241</strong><small>Local municipalities</small></button>
+<button data-tier="single" aria-pressed="false"><img class="coverage" alt="" src="/hub/coverage-single.png"><span><i class="single"></i>Single tier</span><strong>173</strong><small>Independent municipalities</small></button>
+<button data-tier="upper" aria-pressed="false"><img class="coverage" alt="" src="/hub/coverage-upper.png"><span><i class="upper"></i>Upper tier</span><strong>30</strong><small>Counties and regions</small></button>
+</section>
+<footer><a href="https://data.ontario.ca/dataset/municipal-boundaries" target="_blank" rel="noopener">Land Information Ontario ↗</a><span id="source-note">Generalized municipal boundaries</span><span id="manager-source" hidden>Generalized boundaries exclude First Nations reserves. Source: <a href="https://services1.arcgis.com/LwvKNS3IAgAsnCih/ArcGIS/rest/services/CMSM/FeatureServer/0" target="_blank" rel="noopener">MMAH · CMSM/DSSAB ↗</a></span></footer>
+</div>
+</main></body></html>

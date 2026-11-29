@@ -14,7 +14,7 @@ map.attributionControl.addAttribution('<a href="https://data.ontario.ca/dataset/
 
 // A georeferenced Esri overview keeps the opening satellite view available while tiles load.
 map.createPane('regionalImagery').style.zIndex = 190;
-const regionalImagery = L.imageOverlay('hub/caledon-region.jpg', [[43.37985993018361, -80.99999999999996], [44.280137973118165, -78.83999999999997]], {
+const regionalImagery = L.imageOverlay('/hub/caledon-region.jpg', [[43.37985993018361, -80.99999999999996], [44.280137973118165, -78.83999999999997]], {
   pane: 'regionalImagery', interactive: false
 }).addTo(map);
 const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
@@ -153,6 +153,7 @@ function select(entry, zoom) {
   selection.style.bottom = '';
   selection.style.top = '';
   selection.style.right = '';
+  showMunicipalCoverage(entry, selection);
   if (!entry) return;
   const title = document.createElement('strong');
   title.textContent = entry.shortName;
@@ -274,6 +275,7 @@ function brushCandidate(entry) {
 }
 
 function promoteFromStack(entry) {
+  showMunicipalCoverage(entry, selection);
   for (const [id, state] of [...featureStates]) {
     if (state === 'selected' || state === 'parent' || state === 'candidate') featureStates.delete(id);
   }
@@ -304,6 +306,7 @@ function focusStackOption(index) {
 }
 
 function closeStack() {
+  showMunicipalCoverage(undefined, selection);
   clearOverlapState();
   selection.classList.remove('stack-panel');
   selection.replaceChildren();
@@ -315,6 +318,7 @@ function closeStack() {
 function inspectOverlap(point) {
   const hits = hitsAt(point);
   if (!hits.length) return;
+  showMunicipalCoverage(undefined, selection);
   if (selected) {
     selected.button.removeAttribute('aria-current');
     selected = undefined;
@@ -514,7 +518,7 @@ async function readLayer(filename) {
   return { records, bounds };
 }
 
-const files = { municipal: 'hub/municipalities.geojson', service: 'hub/service-managers.geojson' };
+const files = { municipal: '/hub/municipalities.geojson', service: '/hub/service-managers.geojson' };
 
 async function getDataset(key) {
   if (!datasets.has(key)) {
@@ -528,7 +532,7 @@ async function getDataset(key) {
 
 async function loadParents() {
   try {
-    const response = await fetch('hub/parents.json');
+    const response = await fetch('/hub/parents.json');
     if (response.ok) parents = await response.json();
   } catch (error) {
     console.error(error);

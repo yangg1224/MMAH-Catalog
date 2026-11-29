@@ -1,0 +1,23 @@
+{
+  "places": {
+    "20002": "Toronto"
+  },
+  "datasets": [
+    {
+      "assetId": "[\"d2fa32e6-fbe2-4292-a087-ebacdfb06f47\",\"f5267671-4691-4032-8edd-b6126fd45bc8\",\"dbo\",\"fact_application\"]",
+      "dataset": "fact_application",
+      "lakehouse": "lh_MPDR_silver",
+      "system": "MUNID",
+      "fields": [
+        "mun_id"
+      ],
+      "attemptedAt": "2026-11-29T16:05:12+00:00",
+      "checkedAt": "2026-11-29T16:05:12+00:00",
+      "matches": {
+        "20002": "mun_id = 20002"
+      },
+      "distinctRows": 50,
+      "status": "current"
+    }
+  ]
+}

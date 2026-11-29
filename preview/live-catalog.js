@@ -1,4 +1,5 @@
 let liveCatalog = null
+let requestedAssetId = new URLSearchParams(location.search).get('asset')
 let catalogError = ''
 let scannedLineage = []
 let monitor = null
@@ -99,6 +100,17 @@ async function loadLiveCatalog() {
     const response = await fetch('/api/catalog')
     if (!response.ok) throw new Error()
     liveCatalog = await response.json()
+    if (requestedAssetId && active === 'Explore') {
+      const asset = liveCatalog.assets.find(item => item.id === requestedAssetId)
+      if (asset) {
+        requestedAssetId = null
+        await showLiveAsset(asset)
+      } else if (liveCatalog.loaded && !liveCatalog.loading) {
+        catalogError = 'This dataset is unavailable in the current catalog scan.'
+        drawLiveCatalog()
+        return
+      }
+    }
     if (!scannedLineage.length) {
       const scan = await fetch('lineage-snapshot.json', {cache:'no-store'}).catch(()=>null)
       if (scan?.ok) {

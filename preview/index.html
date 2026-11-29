@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fabric Data Catalog</title><style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Branch resources and a catalog of the ministry’s Microsoft Fabric data analytics environment."><title>MMAH Data Hub</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f7f8f4;color:#193c35;font:15px system-ui,sans-serif}header,main{max-width:1180px;margin:auto;padding:22px 5%}header{display:flex;align-items:center;gap:14px;border-bottom:1px solid #ccd7ce}header strong{font: bold 31px Georgia}header small{margin-left:auto}button,input,select{font:inherit}button,select{cursor:pointer}button{color:inherit}section{margin:20px 0}.hero{background:#153f37;color:white;border-radius:18px;padding:30px 36px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;right:-50px;top:-120px;width:420px;height:420px;background:repeating-radial-gradient(ellipse at 100% 50%,transparent 0 13px,#9ace9d55 14px 15px);transform:rotate(20deg);pointer-events:none}.hero h1{font-size:36px;margin:12px 0}.hero p{color:#cee3d6}.hero>*{position:relative;z-index:1}h2{font-size:20px}article{background:white;border:1px solid #d8e0d8;border-radius:15px;padding:22px}.flow{display:flex;align-items:center;gap:10px}.node{flex:1;min-width:0;text-align:left;background:#f2f7f1;border:1px solid #d2dfd2;padding:16px;border-radius:10px}.node b{display:block;overflow-wrap:anywhere;margin-top:7px}.bar{display:flex;gap:8px;margin-bottom:12px}input,select{padding:9px;border:1px solid #bfcfc6;border-radius:7px;background:white;color:inherit}input{min-width:0;flex:1}.row{width:100%;border:0;background:white;padding:13px 4px;border-top:1px solid #e0e6df;display:flex;gap:14px;align-items:center;text-align:left}.row:hover,.node:hover{background:#e8f1e5}.type{background:#ecf1ef;padding:4px 8px;border-radius:5px;font-size:12px;min-width:73px;text-align:center}.arrow{margin-left:auto}.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}.metric{font:48px Georgia;color:#aa6129}small{color:#567466}dialog{border:1px solid #b9cfc0;border-radius:15px;padding:26px;max-width:92vw;width:480px;color:inherit}dialog::backdrop{background:#14372f66}dialog button{padding:7px 12px;background:white;border:1px solid #c8d4ca;border-radius:6px}dialog h2{overflow-wrap:anywhere}@media(max-width:720px){.grid{grid-template-columns:1fr}.flow{align-items:stretch;flex-direction:column}.flow>span{display:none}.hero{padding:20px}.row{overflow-wrap:anywhere}}
 
 .shell{display:grid;grid-template-columns:210px minmax(0,1fr);max-width:1320px;margin:auto}.shell main{width:100%;padding:20px 28px}.tabs button,.action{border:1px solid #cbd9ce;border-radius:8px;background:white;padding:8px 12px}.tabs button[aria-selected=true]{background:#214b40;color:white}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.cards .node{width:100%}.section-head{display:flex;justify-content:space-between;gap:16px;align-items:start}.section-head h1{margin:0}.crumb{margin:0 0 10px;color:#507263}.row span:last-child{margin-left:auto}.stack{display:grid;gap:12px}.empty{padding:18px 0}.label{display:block;margin-bottom:8px}dialog input{width:100%} @media(max-width:750px){.shell{grid-template-columns:1fr}.shell main{padding:12px}}
@@ -6,44 +6,10 @@
 .lineage-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}.lineage-toolbar small{margin-right:auto}.lineage-toolbar output{font-variant-numeric:tabular-nums;min-width:49px;text-align:center}.lineage-surface{height:360px;position:relative;overflow:hidden;isolation:isolate;border:1px solid #cfddd2;border-radius:14px;background:#f3f8f3 radial-gradient(#b8ccbe 1px,transparent 1px) 0 0 / 18px 18px;touch-action:none;cursor:grab}.lineage-surface[data-dragging]{cursor:grabbing;user-select:none}.lineage-surface canvas{position:absolute;inset:0;pointer-events:none}.lineage-node{position:absolute;top:0;left:0;width:226px;height:84px;transform-origin:top left;box-shadow:0 6px 20px #193c3514;text-align:left;padding:12px;background:#fff;border-color:#aabfb2;cursor:grab}.lineage-node:hover,.lineage-node:focus-visible{background:#eef5ee;border-color:#507263}.lineage-node small{display:block;text-transform:uppercase;font-size:10px;letter-spacing:.08em}.lineage-node b{margin-top:6px}.lineage-surface:fullscreen{height:100%;border-radius:0}.lineage-help{display:inline-block;margin-top:10px}
 
 .live-controls{display:grid;grid-template-columns:minmax(150px,2fr) minmax(125px,1fr) minmax(105px,1fr) auto;gap:8px;margin:14px 0}.live-controls input,.live-controls select{width:100%}.live-result{display:grid;grid-template-columns:96px minmax(0,1fr) auto}.live-result b,.live-result small{display:block;overflow-wrap:anywhere}.live-pages{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}.coverage{margin:10px 0;color:#72522f}.live-details{overflow-wrap:anywhere}@media(max-width:750px){.live-controls{grid-template-columns:1fr 1fr}.live-controls input{grid-column:1/-1}}
-</style><link rel="stylesheet" href="explore.css?v=20261123-layers"><link rel="stylesheet" href="service.css?v=20261123-lineage"><link rel="stylesheet" href="hub/leaflet.css"><link rel="stylesheet" href="hub/style.css">
+</style><link rel="stylesheet" href="explore.css?v=20261123-layers"><link rel="stylesheet" href="service.css?v=20261123-lineage">
 <a class="skip" href="#main">Skip to content</a>
-<div class="catalog-header">
-  <header class="masthead"><div class="frame mast-inner">
-    <button class="wordmark" onclick="selectModule('Home')"><img class="brand-mark" src="/assets/catalog-logo.svg" width="36" height="36" alt="">Fabric Data Catalog</button>
-  </div></header>
-  <div class="navigation-bar">
-    <nav class="frame navigation-inner" id="nav" aria-label="Catalog sections"></nav>
-  </div>
-</div>
-<div id="explorer">
-<div class="atlas">
-<div class="intro"><h1>Boundary explorer</h1></div>
-<section class="work" aria-label="Municipal boundary explorer">
-<aside>
-<div class="directory"><label class="level-label" for="level">Boundary layer</label>
-<select id="level" disabled><option value="both" selected>Both layers · overlap</option><option value="municipal">Municipalities</option><option value="service">Service managers</option></select>
-<form id="search-form" role="search"><label class="search">
-<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>
-<input id="search" type="search" aria-label="Search municipality by name" placeholder="Search by name…" autocomplete="off" disabled>
-</label><button type="button" id="clear-search" aria-label="Clear search" hidden>×</button><button id="search-submit" aria-label="Zoom to first match" title="Zoom to first match" disabled>↵</button></form>
-<div id="status" role="status">Loading boundaries…</div></div>
-<ul id="list" aria-label="Municipalities"></ul>
-</aside>
-<div class="map-panel">
-<div id="map" aria-label="Interactive map of Ontario boundary layers"></div>
-<div class="map-tools"><button type="button" id="reset">Fit Ontario</button></div>
-<div id="overlap-legend" hidden><span>Municipal boundary</span><span>Service manager</span></div>
-<div id="selection" class="selection" hidden></div>
-</div>
-</section>
-<section class="stats" aria-label="Filter by municipal tier">
-<button data-tier="all" aria-pressed="true"><img class="coverage" alt="" src="hub/coverage-all.png"><span>All municipalities</span><strong>444</strong><small>Across Ontario</small></button>
-<button data-tier="lower" aria-pressed="false"><img class="coverage" alt="" src="hub/coverage-lower.png"><span><i class="lower"></i>Lower tier</span><strong>241</strong><small>Local municipalities</small></button>
-<button data-tier="single" aria-pressed="false"><img class="coverage" alt="" src="hub/coverage-single.png"><span><i class="single"></i>Single tier</span><strong>173</strong><small>Independent municipalities</small></button>
-<button data-tier="upper" aria-pressed="false"><img class="coverage" alt="" src="hub/coverage-upper.png"><span><i class="upper"></i>Upper tier</span><strong>30</strong><small>Counties and regions</small></button>
-</section>
-<footer><a href="https://data.ontario.ca/dataset/municipal-boundaries" target="_blank" rel="noopener">Land Information Ontario ↗</a><span id="source-note">Generalized municipal boundaries</span><span id="manager-source" hidden>Generalized boundaries exclude First Nations reserves. Source: <a href="https://services1.arcgis.com/LwvKNS3IAgAsnCih/ArcGIS/rest/services/CMSM/FeatureServer/0" target="_blank" rel="noopener">MMAH · CMSM/DSSAB ↗</a></span></footer>
-</div>
-</div>
-<div class="shell" hidden><main id="main" tabindex="-1"></main></div><dialog id="panel"></dialog><script src="hub/leaflet.js" defer></script><script src="hub/app.js" defer></script><script src="lineage.js?v=20261123-layers" defer></script><script src="live-catalog.js?v=20261123-lineage" defer></script><script src="dataset-tabs.js?v=20261123-lineage" defer></script><script src="lineage-data.js?v=20261123-layers" defer></script><script src="entity-lineage.js?v=20261123-layers" defer></script><script src="asset-info.js" defer></script><script src="catalog.js?v=20261123-lineage" defer></script></html>
+<header class="masthead"><div class="frame mast-inner">
+  <a class="wordmark" href="/"><img src="/assets/catalog-logo.svg" width="36" height="36" alt="">MMAH Data Hub</a>
+  <details id="site-menu"><summary>Hub menu</summary><nav aria-label="Hub sections"></nav></details>
+</div></header>
+<div class="shell"><main id="main" tabindex="-1"></main></div><dialog id="panel"></dialog><script src="destinations.js" defer></script><script src="lineage.js?v=20261123-layers" defer></script><script src="live-catalog.js?v=20261123-lineage" defer></script><script src="dataset-tabs.js?v=20261123-lineage" defer></script><script src="lineage-data.js?v=20261123-layers" defer></script><script src="entity-lineage.js?v=20261123-layers" defer></script><script src="asset-info.js" defer></script><script src="catalog.js?v=20261123-lineage" defer></script></html>

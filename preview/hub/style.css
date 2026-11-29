@@ -99,6 +99,21 @@
     letter-spacing: -0.02em;
   }
 
+  #municipal-coverage {
+    margin: 12px 0;
+    padding: 18px 22px;
+    background: var(--panel);
+    border-left: 4px solid var(--accent);
+    overflow-wrap: anywhere;
+  }
+
+  #municipal-coverage h2 { font-size: 20px; }
+  #municipal-coverage h3 { font-size: 16px; margin: 14px 0 0; }
+  #municipal-coverage p, #municipal-coverage article { margin: 8px 0; }
+  #municipal-coverage small { display: block; color: var(--muted); margin-top: 8px; }
+  #municipal-coverage a, .selection .coverage-shortcut { color: #164b78; }
+  .selection .coverage-shortcut { display: block; font-size: 13px; margin-top: 6px; }
+
   .work {
     display: grid;
     grid-template-columns: 320px 1fr;

@@ -464,24 +464,6 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         url = urlsplit(self.path)
-        wizard_files = {"/register/": "index.html", "/register/register.js": "register.js",
-                        "/register/style.css": "style.css"}
-        if url.path in wizard_files:
-            filename = wizard_files[url.path]
-            wizard = PROJECT.parent / "dataset-register"
-            if not wizard.is_dir():
-                wizard = PROJECT.parent / "metadata-design" / "dataset-register"
-            try:
-                content = (wizard / filename).read_bytes()
-            except FileNotFoundError:
-                self.send_error(404, "Registration wizard files are unavailable")
-                return
-            self.send_response(200)
-            self.send_header("Content-Type", self.guess_type(filename))
-            self.send_header("Content-Length", str(len(content)))
-            self.end_headers()
-            self.wfile.write(content)
-            return
         if url.path == "/api/catalog/asset/info":
             query = parse_qs(url.query)
             asset_id = query.get("id", [""])[0]

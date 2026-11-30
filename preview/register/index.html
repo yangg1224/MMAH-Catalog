@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prepare a dataset registration for the Fabric metadata catalog.">
+  <meta name="theme-color" content="#1a1a1a">
+  <title>Register a dataset | MMAH Data Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="register.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to registration</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><img class="brand-mark" src="/assets/catalog-logo.svg" width="36" height="36" alt="">MMAH Data Hub</a>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Hub home</a><span aria-hidden="true"> / </span><span aria-current="page">Dataset registration</span></nav>
+    <div class="page-heading">
+      <div><h1>Register a dataset</h1><p>Register new data before its first ingestion into Fabric. Provide the source, ownership, schema and planned destinations so the ingestion pipeline can use the reviewed configuration. Ad hoc requests are exempt from standard registration.</p></div>
+      <button class="button secondary example-button" id="example" type="button">Load MPDR example</button>
+    </div>
+    <div class="layout">
+      <aside class="workflow">
+        <h2>Registration workflow</h2>
+        <nav aria-label="Registration steps"><ol id="steps"></ol></nav>
+        <div class="workflow-footer"><div id="draft-status" class="draft-status">Draft stored in this browser</div><button id="reset" class="text-button" type="button">Start over</button></div>
+      </aside>
+      <form class="form-card" id="registration" novalidate></form>
+      <aside class="context" id="context" aria-label="Registration guidance"></aside>
+    </div>
+    <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
